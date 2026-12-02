@@ -1,0 +1,20 @@
+/* Color Azul Para los Headers 1 y 2*/
+h1,h2 {
+  color: navy;
+}
+
+/* Prueba de marco para las clases .lista y .tarjeta*/
+.lista .tarjeta {
+  border: 1px solid #cbd5e1;
+}
+
+/* Tipo de letra para todo el cuerpo*/
+body {
+  font-family: system-ui, sans-serif;
+  color: #172033;
+}
+
+/* Definición del borde por defecto */
+* {
+  box-sizing: border-box;
+}
