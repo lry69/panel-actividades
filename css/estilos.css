@@ -3,11 +3,6 @@ h1,h2 {
   color: navy;
 }
 
-/* Prueba de marco para las clases .lista y .tarjeta*/
-.lista .tarjeta {
-  border: 1px solid #cbd5e1;
-}
-
 /* Tipo de letra para todo el cuerpo*/
 body {
   font-family: system-ui, sans-serif;
@@ -17,4 +12,44 @@ body {
 /* Definición del borde por defecto */
 * {
   box-sizing: border-box;
+}
+
+/* Contenedor de la lista */
+.lista {
+    border: 3px solid black;
+    border-radius: 10px;
+    background-color: #eeeeee;
+    padding: 15px 15px 3px 30px; 
+    width: fit-content;
+    
+}
+
+/* Propiedades comunes de todas las tarjetas */
+.lista .tarjeta {
+    padding: 1rem;
+    margin-bottom: .8rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .1);
+}
+
+/* Personalización individual */
+#actividad1 {
+  border-color: red;
+  background-color: lightpink;
+}
+
+#actividad2 {
+    border-color: blue;
+    background-color: lightblue;
+}
+
+#actividad3 {
+    border-color: green;
+    background-color: lightgreen;
+}
+
+#actividad4 {
+    border-color: orange;
+    background-color: lightyellow;
 }

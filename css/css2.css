@@ -1,0 +1,48 @@
+/* Asigna el mismo tipo de letra a todo el Body */
+body {
+  font-family: system-ui, sans-serif;
+  color: #172033;
+}
+
+/* Arregla el borde de la caja. */
+* {
+  box-sizing: border-box;
+}
+
+/* Selector agrupado para los encabezados */
+#titulo1, #titulo2 {
+    color: blue;
+}
+
+/* Marco de toda la lista */
+#lista1 {
+    border: 3px solid black;
+    background-color: #eeeeee;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* Propiedades comunes de todas las tarjetas */
+#lista1 div {
+    padding: 15px;
+    margin: 10px;
+    border-radius: 5px;
+}
+
+/* Personalización de la tarjeta 1 */
+#lista1 #tarjeta1 {
+    border: 2px solid red;
+    background-color: lightpink;
+}
+
+/* Personalización de la tarjeta 2 */
+#lista1 #tarjeta2 {
+    border: 2px solid blue;
+    background-color: lightblue;
+}
+
+/* Personalización de la tarjeta 3 */
+#lista1 #tarjeta3 {
+    border: 2px solid green;
+    background-color: lightgreen;
+}
