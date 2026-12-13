@@ -1,55 +1,84 @@
+
 <!DOCTYPE html>
 <html lang="es">
-  <head>
+<head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="css/estilos.css">
     <title>Panel de actividades</title>
-  </head>
-  <body>
-    <header>
-      <h1>Mi panel de actividades</h1>
-    </header>
-    <main>
-      <section>
-        <h2>Tareas de hoy</h2>
-        <ol class="lista">
-          <li class="tarjeta" id="actividad1">Terminar Módulos 2, 3 y 4</li>
-          <li class="tarjeta" id="actividad2">Preparar los Informes</li>
-          <li class="tarjeta" id="actividad3">Leer el Correo Electrónico</li>
-          <li class="tarjeta" id="actividad4">Dormir</li>
-        </ol>
-      </section>
-      <section>
-        <h2>Nueva tarea</h2>
-	<form>
+</head>
 
-  	<div>
-    	<label for="titulo">Título de la tarea</label>
-    	<input type="text" id="titulo"
-        	   required maxlength="80">
-  	</div>
+<body>
 
-	<div>
-    	<label for="descripcion">Descripción</label>
-    	<textarea id="descripcion"></textarea>
-  	</div>
+    <div class="panel">
 
-  	<div>
-    	<label for="prioridad">Prioridad</label>
-    	<select id="prioridad">
-      	   <option>baja</option>
-      	   <option>media</option>
-      	   <option>alta</option>
-    	</select>
-  	</div>
+        <header class="barra">
+            <h1>Mi panel de Actividades</h1>
 
-  	<button type="submit">Crear tarea</button>
+            <nav>
+                <button type="button"
+                    onclick="location.hash='tareas'">
+                    Tareas
+                </button>
 
-	</form>
-      </section>
-    </main>
-    <footer>
-      <p>Panel de actividades, hecho con HTML</p>
-    </footer>
-  </body>
+                <button type="button"
+                    onclick="location.hash='nueva'">
+                    Nueva
+                </button>
+            </nav>
+        </header>
+
+        <main>
+
+            <section id="nueva">
+                <h2>Nueva tarea</h2>
+
+                <form>
+                    <label for="titulo">Título de la tarea</label>
+                    <input type="text" id="titulo"
+                           required maxlength="80">
+
+                    <label for="descripcion">Descripción</label>
+                    <textarea id="descripcion"></textarea>
+
+                    <label for="prioridad">Prioridad</label>
+                    <select id="prioridad">
+                        <option>baja</option>
+                        <option>media</option>
+                        <option>alta</option>
+                    </select>
+
+                    <button type="submit">Crear tarea</button>
+                </form>
+            </section>
+
+            <section id="tareas">
+
+                <ul class="lista-tareas">
+
+                    <li class="tarjeta-actividad">
+                        <span>Comprar café</span>
+                        <span class="badge-prioridad">alta</span>
+                    </li>
+
+                    <li class="tarjeta-actividad">
+                        <span>Preparar informe</span>
+                        <span class="badge-prioridad">media</span>
+                    </li>
+
+                    <li class="tarjeta-actividad">
+                        <span>Leer</span>
+                        <span class="badge-prioridad">baja</span>
+                    </li>
+
+                </ul>
+
+            </section>
+
+        </main>
+
+    </div>
+    <script src="js/app.js"></script>
+</body>
 </html>
+

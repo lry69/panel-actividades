@@ -1,0 +1,57 @@
+/* Color Azul Para los Headers 1 y 2*/
+h1,h2 {
+  color: navy;
+}
+
+/* Tipo de letra para todo el cuerpo*/
+body {
+  font-family: system-ui, sans-serif;
+  color: #172033;
+}
+
+/* Definición del borde por defecto */
+* {
+  box-sizing: border-box;
+}
+
+/* Contenedor de la lista */
+.lista {
+    border: 3px solid black;
+    border-radius: 10px;
+    background-color: #eeeeee;
+    padding: 15px 15px 3px 30px; 
+    width: fit-content;  
+}
+
+/* Propiedades comunes de todas las tarjetas */
+.lista .tarjeta {
+    padding: 1rem;
+    margin-bottom: .8rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .1);
+}
+
+.tarjeta-actividad {
+/*   border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .1);
+*/
+  display: flex;
+  justify-content: space-between;
+  gap: .8rem;
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lista-tareas {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+

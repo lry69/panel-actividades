@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="css/estilos.css">
+    <title>Panel de actividades</title>
+  </head>
+
+
+<header class=""barra">
+  <h1>Mi panel</h1>
+</header>
+
+<main>
+  <section>
+    <h2>Tareas</h2>
+    <ul class = "lista">
+      <li class="tarjeta">Comprar café <span class="badge-prioridad">alta</span></li>
+      <li class="tarjeta">Preparar el informe <span class="badge-prioridad">media</span></li>
+      <li class="tarjeta">Leer <span class="badge-prioridad">baja</span></li>  
+    </ul>
+  </section>
+
+  <section>
+    <h2>Nueva tarea</h2>
+    <form>
+      <label for="titulo">Título de la tarea</label>
+      <input type="text" id="titulo" required maxlength="80">
+
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion"></textarea>
+
+      <label for="prioridad">Prioridad</label>
+      <select id="prioridad">
+        <option>baja</option>
+        <option>media</option>
+        <option>alta</option>
+      </select>
+
+      <button>Crear tarea</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Panel de actividades, hecho con HTML</p>
+</footer>
+
+
+</html>

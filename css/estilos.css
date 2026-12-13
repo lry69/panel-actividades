@@ -1,55 +1,205 @@
-/* Color Azul Para los Headers 1 y 2*/
-h1,h2 {
-  color: navy;
+
+/* Configuración general */
+* {
+    box-sizing: border-box;
 }
 
-/* Tipo de letra para todo el cuerpo*/
-body {
-  font-family: system-ui, sans-serif;
-  color: #172033;
+:root {
+  --color-principal: #1d4ed8;
+  --color-texto: #172033;
+  --color-borde: #cbd5e1;  
 }
 
-/* Definición del borde por defecto */
 * {
   box-sizing: border-box;
 }
 
-/* Contenedor de la lista */
-.lista {
-    border: 3px solid black;
-    border-radius: 10px;
-    background-color: #eeeeee;
-    padding: 15px 15px 3px 30px; 
-    width: fit-content;
-    
+/* Adaptación para dispositivos móviles */
+
+/* Pantallas de hasta 650 píxeles */
+@media (max-width: 800px) {
+    .lista-tareas {
+        grid-template-columns: 1fr;
+    }
 }
 
-/* Propiedades comunes de todas las tarjetas */
-.lista .tarjeta {
-    padding: 1rem;
-    margin-bottom: .8rem;
-    border: 2px solid #cbd5e1;
-    border-radius: 8px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, .1);
+/* Pantallas desde 480 píxeles */
+@media (min-width: 600px) {
+    .galeria {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 
-/* Personalización individual */
-#actividad1 {
-  border-color: red;
-  background-color: lightpink;
+/* Preferencia de accesibilidad del usuario */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none;
+    }
 }
 
-#actividad2 {
-    border-color: blue;
-    background-color: lightblue;
+/* Contenedor de los botones de navegación */
+.barra nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    flex-shrink: 0;
 }
 
-#actividad3 {
-    border-color: green;
-    background-color: lightgreen;
+/* Propiedades Generales de los botones */
+button {
+  background: var(--color-principal);
+  transition: background-color 0.3s;
+  color: white;
+  padding: .6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
 }
 
-#actividad4 {
-    border-color: orange;
-    background-color: lightyellow;
+/* Botones de navegación */
+.barra nav button {
+    width: auto;
+    background-color: var(--color-principal);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
 }
+
+/* Efecto al pasar el ratón */
+.barra nav button:hover {
+    background-color: #1e40af;
+}
+
+/* Propiedades del cuerpo */
+body {
+    font-family: system-ui, sans-serif;
+    color: var(--color-texto);
+    background-color: #f1f2f7;
+    margin: 0;
+    padding: 1.5rem;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.panel {
+  width: 100%;
+  max-width: 650px;
+}
+
+/* Barra superior */
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+
+/* Título principal */
+h1 {
+    font-size: 22px;
+    color: var(--color-texto);
+    margin: 0;
+}
+
+/* Títulos secundarios */
+h2 {
+    color: var(--color-principal);
+    font-size: 20px;
+    text-align: center;
+}
+
+/* Contenedor de las tarjetas */
+.lista-tareas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Propiedades de cada tarjeta */
+.tarjeta-actividad {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .05);
+
+    padding: 12px;
+    min-height: 90px;
+    font-size: 18px;
+}
+
+/* Etiqueta de prioridad */
+.badge-prioridad {
+    font-size: 11px;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+/* Formulario de nueva tarea */
+#nueva {
+    display: none;
+    background-color: white;
+    padding: 20px;
+    border-radius: 6px;
+}
+
+/* Mostrar el formulario al pulsar Nueva */
+#nueva:target {
+    display: block;
+}
+
+/* Ocultar las tarjetas al mostrar el formulario */
+#nueva:target ~ #tareas {
+    display: none;
+}
+
+/* Distribución vertical del formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Campos del formulario */
+input, textarea, select {
+    font: inherit;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+}
+
+/* Botón Crear tarea */
+button {
+    background-color: #2454a6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+
