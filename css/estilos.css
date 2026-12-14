@@ -37,6 +37,20 @@
     }
 }
 
+/* Título principal */
+h1 {
+    font-size: 22px;
+    color: var(--color-texto);
+    margin: 0;
+}
+
+/* Títulos secundarios */
+h2 {
+    color: var(--color-principal);
+    font-size: 20px;
+    text-align: center;
+}
+
 /* Contenedor de los botones de navegación */
 .barra nav {
     display: flex;
@@ -104,20 +118,7 @@ body {
     margin-bottom: 15px;
 }
 
-
-/* Título principal */
-h1 {
-    font-size: 22px;
-    color: var(--color-texto);
-    margin: 0;
-}
-
-/* Títulos secundarios */
-h2 {
-    color: var(--color-principal);
-    font-size: 20px;
-    text-align: center;
-}
+.hecha { text-decoration: line-through; }
 
 /* Contenedor de las tarjetas */
 .lista-tareas {
@@ -153,6 +154,28 @@ h2 {
     flex-shrink: 0;
 }
 
+.contenedor-botones {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.contenedor-botones button {
+    width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Mensaje de Errores bien visible */
+#aviso {
+    color: red;
+    font-weight: bold;
+    font-size: 20px;
+}
+
 /* Formulario de nueva tarea */
 #nueva {
     display: none;
@@ -167,7 +190,7 @@ h2 {
 }
 
 /* Ocultar las tarjetas al mostrar el formulario */
-#nueva:target ~ #tareas {
+#nueva:target ~ #mis-tareas {
     display: none;
 }
 
