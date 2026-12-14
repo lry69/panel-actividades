@@ -1,0 +1,135 @@
+Await:
+
+const datos = await traerDatos();
+console.log(datos);
+
+async function cargar() {
+  const datos = await traerDatos();
+  console.log(datos);
+}
+
+async function cargar() {
+  try {
+    const datos = await traerDatos();
+    console.log(datos);
+  } catch (error) {
+    console.log("No se pudieron cargar los datos");
+  }
+}
+
+Video:
+
+function traerTareas() {
+  return new Promise((resolve) => {
+    setTimeout(() => resolve(["Comprar", "Leer"]), 500);
+  });
+}
+
+async function cargar() {
+  console.log("Pidiendo tareas...");
+  try {
+    const tareas = await traerTareas();
+    console.log("Llegaron:", tareas.length);
+  } catch (error) {
+    console.log("Error al cargar");
+  }
+}
+
+cargar();
+console.log("Esto sale antes que las tareas");
+
+const respuesta = await fetch("datos/actividades.json");
+
+const respuesta = await fetch("datos/actividades.json");
+if (!respuesta.ok) {
+  throw new Error("No se pudo cargar el archivo");
+}
+
+[
+  { "titulo": "Comprar café", "estado": "pendiente" },
+  { "titulo": "Leer", "estado": "completada" }
+]
+
+async function cargar() {
+  const respuesta = await fetch("datos/actividades.json");
+  console.log("ok:", respuesta.ok);
+  console.log("estado:", respuesta.status);
+  if (!respuesta.ok) {
+    throw new Error("No se pudo cargar el archivo");
+  }
+  console.log("Respuesta lista para leer");
+}
+
+cargar();
+
+[
+  { "titulo": "Comprar café", "prioridad": "alta", "estado": "pendiente" },
+  { "titulo": "Leer", "prioridad": "baja", "estado": "completada" }
+]
+
+const respuesta = await fetch("datos/actividades.json");
+const datos = await respuesta.json();
+
+[
+  { "titulo": "Comprar café", "prioridad": "alta", "estado": "pendiente" },
+  { "titulo": "Preparar el informe", "prioridad": "media", "estado": "pendiente" }
+]
+
+let tareas = [];
+
+async function cargarTareas() {
+  try {
+    const respuesta = await fetch("datos/actividades.json");
+    if (!respuesta.ok) {
+      throw new Error("No se pudo cargar");
+    }
+    tareas = await respuesta.json();
+    renderTareas();
+  } catch (error) {
+    aviso.textContent = "No se pudieron cargar las tareas. Intenta recargar.";
+  }
+}
+
+cargarTareas();
+
+[
+  { "titulo": "Comprar café", "estado": "pendiente" },
+  { "titulo": "Leer", "estado": "completada" }
+]
+
+let tareas = [];
+const lista = document.querySelector("#lista-tareas");
+const aviso = document.querySelector("#aviso");
+
+function render() {
+  lista.innerHTML = "";
+  for (const t of tareas) {
+    const li = document.createElement("li");
+    li.textContent = t.titulo;
+    lista.append(li);
+  }
+}
+
+async function cargarTareas() {
+  try {
+    const res = await fetch("datos/actividades.json");
+    if (!res.ok) throw new Error("fallo");
+    tareas = await res.json();
+    render();
+  } catch (error) {
+    aviso.textContent = "No se pudieron cargar. Recarga.";
+  }
+}
+
+cargarTareas();
+
+
+
+
+
+
+
+
+
+
+

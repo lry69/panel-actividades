@@ -1,85 +1,13 @@
-/*
-
-const titulo = document.querySelector("h1");
-console.log(titulo.textContent);
-
-const tareas = document.querySelectorAll(".tarea");
-console.log("Tareas:", tareas.length);
-
-for (const t of tareas) {
-  const hecha = t.classList.contains("hecha");
-  console.log(t.textContent, hecha ? "(hecha)" : "");
-}
-
-const titulo = document.querySelector("h1");
-titulo.textContent = "Mis tareas de hoy";
-
-const primera = document.querySelector(".tarea");
-primera.classList.toggle("hecha");
-
-const li = document.createElement("li");
-li.textContent = "Preparar informe";
-li.classList.add("tarea");
-
-const lista = document.querySelector("#lista-tareas");
-lista.append(li);
-
-const lista = document.querySelector("#lista-carga");
-
-
-const tareas = [
-  { titulo: "Comprar café", prioridad: "alta", estado: "pendiente" },
-  { titulo: "Leer", prioridad: "baja", estado: "hecha" },
-];
-
-
-
-renderTareas();
-
-const boton = document.querySelector("#crear");
-
-function alCrear() {
-  console.log("Pulsaron Crear");
-}
-
-
-boton.addEventListener("click", alCrear);
-
-
-const tareas = [{ titulo: "Comprar café" }];
-const lista = document.querySelector("#lista-carga");
-const boton = document.querySelector("#crear");
-
-function render() {
-  lista.innerHTML = "";
-  for (const t of tareas) {
-    const li = document.createElement("li");
-    li.textContent = t.titulo;
-    lista.append(li);
-  }
-}
-
-boton.addEventListener("click", () => {
-  tareas.push({ titulo: "Nueva tarea" });
-  render();
-});
-
-render();*/
-
-
-const tareas = [
-  { titulo: "Comprar café", prioridad: "alta", estado: "pendiente" },
-  { titulo: "Leer", prioridad: "baja", estado: "hecha" },
-];
+/* Definiciones */
 const formulario = document.querySelector("#form-tarea");
 const campoTitulo = document.querySelector("#titulo");
 const campoPrioridad = document.querySelector("#prioridad");
 const aviso = document.querySelector("#aviso");
+let tareas = [];
 
 function esTituloValido(titulo) {
   return titulo.length >= 3 && titulo.length <= 80;
 }
-
 
 /* Renderiza y Pinta */
 function renderTareas() {
@@ -165,5 +93,20 @@ listar.addEventListener("click", (e) => {
   }
 });
 
+/* Cargar archivo Json */
+async function cargarTareas() {
+  try {
+    const respuesta = await fetch("datos/datos.json");
+    if (!respuesta.ok) {
+      throw new Error("No se pudo cargar");
+    }
+    tareas = await respuesta.json();
+    renderTareas();
+  } catch (error) {
+    aviso.textContent = "No se pudieron cargar las tareas. Intenta recargar.";
+    location.hash = "nueva";
+  }
+}
 
+cargarTareas();
 renderTareas();
